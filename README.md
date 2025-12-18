@@ -53,15 +53,14 @@ get_data(): Allows passing a void* argument to the fiber during spawn.
 
 yield(): Allows a fiber to pause execution, go to the back of the queue, and let others run.
 
-'''pub fn yield(self: *Scheduler) !void {
+ pub fn yield(self: *Scheduler) !void {
     if (self.current_fiber) |fiber| {
         // 1. Re-queue the current fiber
         try self.fibers.append(self.allocator, fiber);
-
         // 2. Magic: Save current state -> Switch to Scheduler state
         swap_context(&fiber.context, &self.context);
     }
-}'''
+ }
 
 💡 Lessons Learned
 Through this assignment, I have learned valuable systems programming concepts:
@@ -74,6 +73,9 @@ Zig 0.15 Evolution: Working with the latest Zig version taught me about the stri
 
 The Magic of Assembly: Writing the bridge between high-level Zig code and low-level Assembly (context.s) demystified how function calls and returns actually work at the hardware level.
 
-🚀 How to Run:  '''bash zig build run'''
+🚀 How to Run:  
 
+```bash zig build run```
+
+Result
 ![Result](image.png)
