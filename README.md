@@ -7,6 +7,7 @@ Compiler: Zig 0.15.2
 # Zig Fiber Scheduler Assignment
 
 ## 📝 Summary
+
 This repository contains the complete implementation of a **Cooperative Fiber Scheduler** in Zig (version 0.15.2). I have successfully completed all the requirements set forth in the assignment, creating a runtime that manages user-mode threads (fibers), handles context switching via x86-64 assembly, and supports advanced features like data passing and yielding.
 
 The project demonstrates a deep understanding of low-level stack management, the System V ABI, and the Zig build system.
@@ -26,18 +27,20 @@ Below is the status of the tasks required by the assignment:
 
 ## 🔍 Task Details & Implementation
 
- Task 1: Fiber & Context Implementation
+Task 1: Fiber & Context Implementation
+
 The goal was to wrap the low-level assembly functions (`get_context`, `set_context`, `swap_context`) into a high-level Zig structure.
+
 * **Challenge:** Setting up the stack correctly according to the **x86-64 System V ABI**. The stack pointer (`rsp`) must be 16-byte aligned, and we must account for the "Red Zone" (128 bytes).
 
 **Key Implementation Code (`src/fiber.zig`):**
 
-// Calculating the initial Stack Pointer (RSP)
+Calculating the initial Stack Pointer (RSP)
 const stack_top = @intFromPtr(fiber.stack.ptr) + fiber.stack.len;
 var sp = stack_top - 128; // Red Zone
 sp = sp & ~@as(usize, 15); // 16-byte alignment
 
-// Point RIP to the function entry
+Point RIP to the function entry
 fiber.context.rip = @constCast(@ptrCast(function));
 fiber.context.rsp = @ptrFromInt(sp);
 
@@ -53,6 +56,7 @@ get_data(): Allows passing a void* argument to the fiber during spawn.
 
 yield(): Allows a fiber to pause execution, go to the back of the queue, and let others run.
 
+ ```
  pub fn yield(self: *Scheduler) !void {
     if (self.current_fiber) |fiber| {
         // 1. Re-queue the current fiber
@@ -61,6 +65,7 @@ yield(): Allows a fiber to pause execution, go to the back of the queue, and let
         swap_context(&fiber.context, &self.context);
     }
  }
+```
 
 💡 Lessons Learned
 Through this assignment, I have learned valuable systems programming concepts:
