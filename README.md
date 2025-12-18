@@ -80,7 +80,7 @@ The Magic of Assembly: Writing the bridge between high-level Zig code and low-le
 
 🚀 How to Run:  
 
-```bash zig build run```
+```zig build run```
 
 Result
 ![Result](image.png)
